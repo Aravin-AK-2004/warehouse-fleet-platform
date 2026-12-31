@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-ink-950 font-sans text-slate-200 antialiased;
+    font-feature-settings: 'tnum' on;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #22324e transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: #22324e;
+    border-radius: 999px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  select,
+  option {
+    color-scheme: dark;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-white/[0.06] bg-ink-900/80 shadow-panel;
+  }
+  .card-header {
+    @apply flex items-center justify-between gap-3 border-b border-white/[0.06] px-4 py-3;
+  }
+  .label {
+    @apply text-[11px] font-medium uppercase tracking-wider text-slate-500;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/60;
+  }
+  .btn-primary {
+    @apply bg-sky-500 text-ink-950 hover:bg-sky-400;
+  }
+  .btn-ghost {
+    @apply border border-white/10 bg-white/[0.03] text-slate-200 hover:bg-white/[0.08];
+  }
+  .btn-danger {
+    @apply border border-red-500/30 bg-red-500/10 text-red-300 hover:bg-red-500/20;
+  }
+  .btn-warn {
+    @apply border border-amber-500/30 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20;
+  }
+  .btn-xs {
+    @apply px-2 py-1 text-xs;
+  }
+  .input {
+    @apply w-full rounded-lg border border-white/10 bg-ink-950/60 px-3 py-1.5 text-sm text-slate-100 placeholder:text-slate-600 focus:border-sky-400/60 focus:outline-none;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium;
+  }
+  .table-th {
+    @apply px-3 py-2 text-left text-[11px] font-semibold uppercase tracking-wider text-slate-500;
+  }
+  .table-td {
+    @apply px-3 py-2.5 text-sm text-slate-300;
+  }
+  .kpi-value {
+    @apply text-2xl font-semibold tracking-tight text-slate-50 tabular-nums;
+  }
+}

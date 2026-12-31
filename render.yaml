@@ -1,0 +1,36 @@
+# Render Blueprint — Intelligent Multi-Robot Fleet Management Platform (Free plan / SQLite demo)
+#
+# Single Docker web service on Render's FREE plan:
+#   - FastAPI serves the API, WebSocket (/ws) and the built React frontend on one origin.
+#   - Database: SQLite file inside the container (temporary free-demo storage; resets on
+#     deploy/restart/spin-down because Render Free has an ephemeral filesystem and no disks).
+#   - No paid database or other paid resource is declared.
+#   - One instance / one Uvicorn worker only (simulation state lives in memory).
+#   - autoDeploy is disabled: applying this Blueprint creates resources but nothing deploys
+#     on future pushes until you trigger a Manual Deploy.
+#
+# Apply in Render Dashboard -> Blueprints -> New Blueprint after pushing this repo to Git.
+# Set a strong WFP_ACCESS_PASSWORD when prompted (protects write APIs + WebSocket;
+# /api/health stays public). See docs/DEPLOYMENT_RENDER.md for exact steps.
+
+services:
+  - type: web
+    name: warehouse-fleet-platform
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    region: oregon
+    healthCheckPath: /api/health
+    autoDeploy: false
+    envVars:
+      # Deployment-only shared password for mutating API calls and WebSocket authentication.
+      # Never hardcode it here; Render prompts for the value at Blueprint creation (stored as a secret).
+      - key: WFP_ACCESS_PASSWORD
+        sync: false
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      # SQLite path inside the container is the default (backend/data/fleet.db) — no DB URL needed.
+      # Optional extras (set in the Render Dashboard if needed):
+      #   WFP_ALLOWED_ORIGINS  — extra CORS/WebSocket origins (same-host is automatic)
+      #   WFP_TICK_INTERVAL / WFP_BROADCAST_INTERVAL / WFP_FLUSH_INTERVAL
